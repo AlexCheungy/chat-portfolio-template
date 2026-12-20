@@ -6,6 +6,18 @@ reviewed, cites the entry behind every answer, and hands anything it can't back 
 sensitive, to you. You reply from a private inbox, and your reply shows up in the visitor's thread
 in a bubble of its own.
 
+## Screenshots
+
+From a live site built on this template (the original owner's content, before you replace it):
+
+![Home page: hero with a demo of the assistant answering from a reviewed entry](docs/screenshots/hero.png)
+
+![The live chat: suggested questions on the left, the assistant on the right](docs/screenshots/ask.png)
+
+![How answers work: find a reviewed entry, cite it, or refer the question to the owner](docs/screenshots/how.png)
+
+![How the retrieval Worker is built](docs/screenshots/built.png)
+
 What's included:
 
 - **Chat with retrieval and citations.** Your entries are embedded once with Workers AI. Each
