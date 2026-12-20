@@ -1,0 +1,24 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "chat-portfolio-web",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-18",
+  "assets": {
+    "binding": "ASSETS",
+    // One static page: unknown paths get public/404.html; public/_redirects maps the old /portfolio and /contact.
+    "not_found_handling": "404-page",
+    // Run the Worker first only for API paths; every other path is served straight from assets.
+    "run_worker_first": ["/api/*"]
+  },
+  // Service binding: env.API is a Fetcher that calls the chat-portfolio-api Worker directly (no public URL).
+  "services": [{ "binding": "API", "service": "chat-portfolio-api" }],
+  // The one public address. workers.dev and preview URLs stay off, so Cloudflare Access only has to
+  // cover this hostname.
+  // TODO: your domain (it must be a zone on your Cloudflare account). No domain yet? Delete
+  // "routes" and set "workers_dev": true to get a *.workers.dev address instead.
+  "routes": [{ "pattern": "example.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "upload_source_maps": true
+}

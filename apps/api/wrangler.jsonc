@@ -1,0 +1,43 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "chat-portfolio-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-18",
+  // No public URL: the front-end Worker reaches this one through a service binding.
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "upload_source_maps": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "chat-portfolio-db",
+      // TODO: paste the id that `npx wrangler d1 create chat-portfolio-db` prints. Local dev and
+      // tests work with this placeholder; only `--remote` commands and deploy need the real id.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations",
+    },
+  ],
+  // Workers AI embeds the question. No local simulation exists, so dev uses the real service (needs `wrangler login`).
+  "ai": { "binding": "AI", "remote": true },
+  // Per-IP limit. Counted per Cloudflare location, in memory; the IP is never stored.
+  "ratelimits": [
+    { "name": "IP_LIMITER", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } },
+  ],
+  // Daily at 06:00 UTC: close flags nobody answered in 14 days, delete notify emails older than
+  // 30 days, analytics events older than 13 months and past days' visitor-hash salts, run the
+  // answer auditor, then dump D1 to R2 if a bucket is bound (src/index.ts `scheduled`).
+  "triggers": { "crons": ["0 6 * * *"] },
+  // Live updates (src/live/room.ts). SQLite-backed: the only kind the Free plan allows; it stores nothing.
+  "durable_objects": { "bindings": [{ "name": "LIVE", "class_name": "LiveRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LiveRoom"] }],
+  // Optional daily D1 dumps (src/backup/export.ts). Off until you create the bucket
+  // (`npx wrangler r2 bucket create chat-portfolio-backups`) and uncomment the line below.
+  // "r2_buckets": [{ "binding": "BACKUPS", "bucket_name": "chat-portfolio-backups" }],
+  "vars": {
+    // TODO: your site's address. Links in emails point here, never at the request's Host.
+    "SITE_URL": "https://example.com",
+    // TODO (only with Resend): a sender on the domain you verified in Resend.
+    "EMAIL_FROM": "Portfolio assistant <assistant@example.com>",
+  },
+}

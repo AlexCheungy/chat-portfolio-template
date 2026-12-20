@@ -1,0 +1,81 @@
+.composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* stops the textarea's intrinsic width widening the column at 320px */
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5) var(--space-4);
+  border-top: var(--rule-hair) solid var(--line);
+}
+
+.composer--leave {
+  border-top-color: var(--rust);
+}
+
+.composer__count--left {
+  text-align: left;
+}
+
+.composer__note {
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+.composer__row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: stretch;
+}
+
+.composer__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3rem;
+  padding: var(--space-3);
+  border: var(--rule-hair) solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--text-base) / 1.4 var(--font-prose);
+  resize: none;
+}
+
+.composer__input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.composer__input::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+/* The button's look is the page's .btn (system.css); this only keeps its width and place in the row. */
+.composer__button {
+  min-width: 5rem;
+  align-self: center;
+}
+
+.composer__button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.composer__label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.composer__count {
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  text-align: right;
+}
+
+@media (max-width: 639px) {
+  .composer {
+    padding: var(--space-3) var(--space-4);
+  }
+  /* the greeting already says hard questions go to the owner; on a phone the thread needs the room */
+  .composer:not(.composer--leave) .composer__note {
+    display: none;
+  }
+}

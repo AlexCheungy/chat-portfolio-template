@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy: Pat Example's site and assistant</title>
+<meta name="description" content="What the site and its assistant store, for how long, who processes it and how to ask for deletion.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d060b">
+<link rel="canonical" href="https://example.com/privacy/">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/system.css">
+<style>
+/* The site palette, as on index.html and 404.html. Static page: no scripts. */
+:root {
+  --p-bg: #0d060b; --p-surface: #1b0e17; --p-ink: #ffffff; --p-muted: #9a8f97;
+  --p-accent: #ff488b; --p-accent-ink: #0d060b; --p-action: #ff488b; --p-action-ink: #0d060b;
+  --font-display: "Host Grotesk", system-ui, sans-serif; --font-text: "Host Grotesk", system-ui, sans-serif;
+  --display-weight: 500; --display-tracking: -0.035em; --display-tracking-xl: -0.04em;
+}
+.privacy { padding: calc(var(--nav) + var(--s-9)) 0 var(--s-9); }
+.privacy h1 { font: var(--display-weight) var(--t-h2)/1.1 var(--font-display); letter-spacing: var(--display-tracking); margin: 0 0 var(--s-4); }
+.privacy h2 { font: var(--display-weight) 1.25rem/1.2 var(--font-display); margin: var(--s-7) 0 var(--s-3); }
+.privacy p, .privacy li { max-width: 64ch; color: var(--muted); }
+.privacy ul { padding-left: 1.2em; }
+.privacy a:not(.btn) { color: var(--p-accent); }
+.privacy .updated { font-family: var(--font-mono, monospace); font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav__bar"><a class="nav__logo" href="/">Pat Example</a></div></header>
+<main class="privacy"><div class="wrap">
+  <h1>Privacy</h1>
+  <p class="updated">Last updated 14 December 2026</p>
+  <p>This site is Pat Example's portfolio. It has an assistant that answers questions about Pat's work. This page says what the site stores, for how long, and who handles it.</p>
+
+  <h2>Conversations</h2>
+  <p>Questions you ask and the answers you get are saved, and Pat reads them. They are kept until Pat deletes them. To have your conversation deleted, ask through the contact form at the bottom of the home page. A daily backup of the database is kept for 30 days, so a deleted conversation can remain in a backup for up to 30 days. Backups never include email addresses.</p>
+
+  <h2>The visitor cookie</h2>
+  <p>The site sets one cookie, <code>vid</code>. It holds a random, signed ID that ties your questions to your conversation. It is sent only to the site's <code>/api</code> address, can't be read by page scripts, and lasts 180 days. There are no advertising or analytics cookies.</p>
+
+  <h2>Analytics</h2>
+  <ul>
+    <li>Page views and chat starts are counted, with the country and city Cloudflare reports for the request, the <code>?ref=</code> tag if the link had one, the referring site's hostname and the page path (without its query).</li>
+    <li>A random ID kept in your browser tab's session storage links events from the same tab. It is gone when the tab closes.</li>
+    <li>Daily visitors are counted with a hash of your IP address and browser, keyed with a random value that is deleted at the end of each day. After that, nobody can work out which address a hash came from. On the day itself, someone with access to the database could test guesses against that day's hashes.</li>
+    <li><strong>Your IP address is never stored.</strong></li>
+    <li>Analytics events are deleted after 13 months.</li>
+  </ul>
+
+  <h2>Optional email</h2>
+  <p>When the assistant refers your question to Pat, you can leave an email address to hear when Pat replies. It is used for that only and deleted after 30 days. The reply email holds a private link that opens your conversation for whoever has the link, for 30 days, so don't forward it.</p>
+
+  <h2>Contact form</h2>
+  <p>Messages sent through the contact form go to Pat by email. They are not stored on the site.</p>
+
+  <h2>Who processes it</h2>
+  <ul>
+    <li><strong>Cloudflare</strong>: hosting, the database, the Turnstile bot check and the Workers AI model that matches your question to the knowledge base, and a Workers AI model that writes the answer when the other providers are unavailable.</li>
+    <li><strong>Groq</strong>: receives your question and the matching knowledge-base text to write the answer. If Groq is busy, the same text may go to OpenRouter's free models (only when the owner has turned that on, and only to providers that don't train on inputs), then to Cloudflare. Each answer says which model wrote it.</li>
+    <li><strong>Resend</strong>: sends the reply and contact emails.</li>
+  </ul>
+  <p>Nothing is sold, there are no ads, and you are not tracked across other sites.</p>
+
+  <p><a class="btn btn--primary" href="/">Back to the site</a></p>
+</div></main>
+</body>
+</html>

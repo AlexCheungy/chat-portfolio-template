@@ -1,0 +1,35 @@
+.call-number {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: var(--rule-hair) solid var(--ink);
+}
+
+.call-number__id {
+  color: var(--rust);
+  font: 700 var(--text-sm) / 1.4 var(--font-mono);
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.call-number__mark {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.call-number__pip {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: var(--rule-hair) solid var(--rust);
+}
+
+.call-number__pip--on {
+  background: var(--rust);
+}
+
+.call-number__title {
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}

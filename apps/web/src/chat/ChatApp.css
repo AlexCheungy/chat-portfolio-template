@@ -1,0 +1,35 @@
+/* The open pane: its bar, the scrolling thread, the composer at its foot. */
+.app__pane--open .app__bar span {
+  color: var(--ink-muted);
+}
+
+.chat-app__turnstile:empty {
+  display: none;
+}
+
+.chat-app__scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-4) var(--space-5);
+}
+
+.chat-app__greeting > p {
+  max-width: 52ch;
+  color: var(--ink);
+  font-size: var(--text-base);
+}
+
+/* The list pane holds the suggestions from 640px up; under it the greeting shows them as chips. */
+@media (min-width: 640px) {
+  .chat-app__greeting .chips {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .chat-app__scroll {
+    padding: var(--space-3) var(--space-4);
+  }
+}

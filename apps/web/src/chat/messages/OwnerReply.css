@@ -1,0 +1,35 @@
+/* Differs from the assistant by label, fill and inset, not colour alone. */
+.owner-reply {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 90%;
+  padding: var(--space-3) var(--space-4);
+  background: var(--rust);
+  color: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.owner-reply__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: var(--rule-hair) solid var(--paper);
+}
+
+/* the owner's replies are plain text; keep the line breaks the owner typed. */
+.owner-reply p {
+  white-space: pre-wrap;
+}
+
+.owner-reply__label {
+  font: 700 var(--text-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.owner-reply__new {
+  padding: 0 var(--space-2);
+  background: var(--paper);
+  color: var(--rust);
+  font: 700 var(--text-xs) / 1.5 var(--font-mono);
+}

@@ -1,0 +1,97 @@
+.referral-slip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--rule-struct) solid var(--rust);
+  background: var(--slip);
+}
+
+.referral-slip__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* Rust text only sits on white or navy-free fills; on the slip the label is a rust tab with white text. */
+.referral-slip__label {
+  padding: var(--space-1) var(--space-3);
+  background: var(--rust);
+  color: var(--paper);
+  font: 700 var(--text-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.referral-slip__stamp {
+  padding: var(--space-1) var(--space-3);
+  border: var(--rule-struct) solid var(--rust);
+  background: var(--paper);
+  color: var(--rust);
+  font: 700 var(--text-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  transform: rotate(-3deg);
+  white-space: nowrap;
+}
+
+.referral-slip__form {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: var(--rule-hair) solid var(--ink);
+}
+
+.referral-slip__form label {
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.referral-slip__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.referral-slip__row input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: var(--rule-struct) solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.referral-slip__row button {
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-5);
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 var(--text-sm) var(--font-prose);
+  cursor: pointer;
+}
+
+.referral-slip__row button:hover:not(:disabled) {
+  background: var(--ink-deep);
+}
+
+.referral-slip__row button:disabled {
+  background: var(--ink-muted);
+  cursor: default;
+}
+
+.referral-slip__help {
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+.referral-slip__done {
+  padding-top: var(--space-3);
+  border-top: var(--rule-hair) solid var(--ink);
+  font-weight: 600;
+}

@@ -1,0 +1,34 @@
+# Local secrets go in `.dev.vars` (gitignored). In production use `npx wrangler secret put <NAME>`.
+# Never put real values in this file.
+
+# Signs the visitor cookie. Generate your own:
+#   node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+VISITOR_COOKIE_SECRET=
+
+# Cloudflare's always-pass Turnstile test secret. Use the real widget's secret in production.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+
+# Optional, recommended: your Groq API key (console.groq.com → API Keys, free, no card). Empty means
+# the chain skips Groq and answers with Workers AI, the Prompt Guard check is skipped, and the
+# overnight auditor does not run.
+GROQ_API_KEY=
+
+# Optional: an OpenRouter key (openrouter.ai, no card) enables the OpenRouter link once its evals pass.
+OPENROUTER_API_KEY=
+
+# Optional: admin inbox (Cloudflare Access). Production: `npx wrangler secret put` each, so the email never
+# lands in the repo. Leave them empty locally and nobody is admin unless ADMIN_DEV_EMAIL is set.
+# Team domain and AUD tag come from the Access application (Zero Trust → Access → Applications).
+ACCESS_TEAM_DOMAIN=https://your-team.cloudflareaccess.com
+ACCESS_AUD=
+# Your Access login email(s), comma-separated.
+ADMIN_EMAILS=owner@example.com
+# Local only: lets http://localhost:5173/admin/ work without Access. Ignored on any other host.
+# Never set it in production.
+ADMIN_DEV_EMAIL=owner@example.com
+
+# Optional: email (Resend, resend.com → API Keys, sending access only). Production: `npx wrangler secret put`
+# each. Leave the key empty locally: emails are then logged as `email_skipped` and never sent.
+RESEND_API_KEY=
+# Where flag alerts and contact-form messages go.
+OWNER_EMAIL=owner@example.com

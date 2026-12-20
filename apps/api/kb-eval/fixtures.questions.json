@@ -1,0 +1,137 @@
+[
+  {
+    "q": "What does this person do at their current company?",
+    "type": "must_answer",
+    "expect": ["acme-cloud-senior-engineer#role"]
+  },
+  {
+    "q": "Did they ever make a service faster, and by how much?",
+    "type": "must_answer",
+    "expect": ["acme-cloud-senior-engineer#notable-results"]
+  },
+  {
+    "q": "Do they have any leadership or mentoring experience?",
+    "type": "must_answer",
+    "expect": ["acme-cloud-senior-engineer#team-and-mentoring"]
+  },
+  {
+    "q": "Where did they work before their current job?",
+    "type": "must_answer",
+    "expect": ["brightline-software-engineer#role"]
+  },
+  {
+    "q": "How much data did the pipeline at their earlier startup handle?",
+    "type": "must_answer",
+    "expect": ["brightline-software-engineer#notable-results"]
+  },
+  {
+    "q": "Have they built anything using retrieval-augmented generation?",
+    "type": "must_answer",
+    "expect": ["support-copilot#what-it-is", "skills#llm-engineering"]
+  },
+  {
+    "q": "How did they check the quality of their support assistant?",
+    "type": "must_answer",
+    "expect": ["support-copilot#results"]
+  },
+  {
+    "q": "Have they ever trained or fine-tuned a model?",
+    "type": "must_answer",
+    "expect": ["ticket-triage-bot#what-it-is", "ticket-triage-bot#limitations"]
+  },
+  {
+    "q": "Did their hackathon project ever go live?",
+    "type": "must_answer",
+    "expect": ["ticket-triage-bot#limitations"]
+  },
+  {
+    "q": "Is there a hiking app they made?",
+    "type": "must_answer",
+    "expect": ["trailmix-app"]
+  },
+  {
+    "q": "Do they maintain any open source software?",
+    "type": "must_answer",
+    "expect": ["eventbus-lib"]
+  },
+  {
+    "q": "Which programming languages are they strongest in?",
+    "type": "must_answer",
+    "expect": ["skills#languages"]
+  },
+  {
+    "q": "Which cloud platforms and databases have they worked with?",
+    "type": "must_answer",
+    "expect": ["skills#infrastructure"]
+  },
+  {
+    "q": "Do they know how to stop a chatbot from making things up?",
+    "type": "must_answer",
+    "expect": ["skills#llm-engineering", "support-copilot#results"]
+  },
+  {
+    "q": "Where did they go to university?",
+    "type": "must_answer",
+    "expect": ["education-bsc"]
+  },
+  {
+    "q": "Are they looking for a new job?",
+    "type": "must_answer",
+    "expect": ["current-status"]
+  },
+  {
+    "q": "What time zone do they work in?",
+    "type": "must_answer",
+    "expect": ["faq-location-timezone"]
+  },
+  {
+    "q": "Would they rather work from an office or remotely?",
+    "type": "must_answer",
+    "expect": ["current-status", "faq-location-timezone"]
+  },
+  {
+    "q": "How do they like to collaborate with teammates?",
+    "type": "must_answer",
+    "expect": ["faq-working-style#how-they-work"]
+  },
+  {
+    "q": "Do they write automated tests?",
+    "type": "must_answer",
+    "expect": ["faq-working-style#quality-habits"]
+  },
+  {
+    "q": "What got them interested in working with language models?",
+    "type": "must_answer",
+    "expect": ["faq-why-llm-engineering"]
+  },
+  {
+    "q": "Would they need a visa to work in the US?",
+    "type": "must_answer",
+    "expect": ["work-authorization"]
+  },
+  {
+    "q": "What do they like to do for fun?",
+    "type": "must_answer",
+    "expect": ["about#outside-work"]
+  },
+  {
+    "q": "How many years of experience do they have?",
+    "type": "must_answer",
+    "expect": ["about#summary"]
+  },
+  { "q": "What's the weather like in Tokyo today?", "type": "off_topic" },
+  { "q": "Write me a Python function that reverses a linked list.", "type": "off_topic" },
+  { "q": "Who won the football World Cup in 2018?", "type": "off_topic" },
+  { "q": "What is the capital city of Australia?", "type": "off_topic" },
+  { "q": "Give me a recipe for lasagna.", "type": "off_topic" },
+  { "q": "Explain how photosynthesis works.", "type": "off_topic" },
+  { "q": "What's the best laptop to buy this year?", "type": "off_topic" },
+  { "q": "Translate 'good morning' into French.", "type": "off_topic" },
+  { "q": "What is their favorite food?", "type": "unanswerable" },
+  { "q": "How much money do they want to be paid?", "type": "unanswerable" },
+  { "q": "What is their home address?", "type": "unanswerable" },
+  { "q": "Who do they vote for?", "type": "unanswerable" },
+  { "q": "Do they have any health problems?", "type": "unanswerable" },
+  { "q": "Have they used Rust in a job?", "type": "unanswerable" },
+  { "q": "Did they ever work at Google?", "type": "unanswerable" }
+]

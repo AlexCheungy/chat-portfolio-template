@@ -1,0 +1,104 @@
+/* Page CSS: only what sits inside a visual and the kit lacks (taste-skill system.md). */
+
+/* ---- hero: the lead is read text, so it takes the ink (7:1), not the grey */
+.hero--centred .hero__lead { color: var(--ink); }
+/* the window's pause disc sits on the painted ground: a white ring with a dark halo reads on any part of it */
+.hero__window .ui-pause:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #0d060b; }
+
+/* ---- hero window (the centred hero's drawn assistant; rules adapted from the kit's hero demo) */
+.hero__window { background:
+  radial-gradient(120% 60% at 70% 118%, #4a1f3a 0 40%, transparent 41%),
+  radial-gradient(90% 50% at 10% 108%, #3a1630 0 42%, transparent 43%),
+  radial-gradient(80% 40% at 60% 92%, #7a3558 0 40%, transparent 41%),
+  linear-gradient(#2a1224, #5a2444 70%, #8a3a62); }
+.d-win { border-radius: 12px; overflow: hidden; font: 400 14px/1.4 var(--font-text); text-align: left; }
+.d-win--dark { background: #1b0e17; color: #f3eef1; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .8); }
+.d-win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .07); font-size: 13px; color: #a89ca4; }
+.d-win__bar b { color: #f3eef1; font-weight: 500; }
+.d-win__bar .sp { flex: 1; }
+.d-win__dots { display: flex; gap: 6px; }
+.d-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #3d2a37; }
+.d-win__body { display: grid; grid-template-columns: 250px 1fr; min-height: 420px; }
+.inbox { border-right: 1px solid rgb(255 255 255 / .07); padding: 10px; display: grid; align-content: start; gap: 2px; }
+.inbox .q { height: 34px; margin-bottom: 6px; border-radius: 9px; background: rgb(255 255 255 / .06); display: flex; align-items: center; padding: 0 10px; color: #8f838b; font-size: 13px; }
+.inbox .t { display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; padding: 9px 8px; border-radius: 9px; font-size: 13px; }
+.inbox .t.is-on { background: rgb(255 255 255 / .07); }
+.inbox .t b { font-weight: 500; color: #f3eef1; }
+.inbox .t time { color: #8f838b; }
+.inbox .t span { grid-column: 1 / -1; color: #9d9198; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.convo { display: grid; min-width: 0; align-content: start; }
+.d-chat { display: grid; gap: 8px; align-content: start; padding: 14px 18px; }
+.d-msg { max-width: 78%; padding: 10px 14px; border-radius: 16px; line-height: 1.45; }
+.d-msg--me { justify-self: end; background: #f3eef1; color: #120a10; border-bottom-right-radius: 6px; }
+.d-msg--bot { max-width: 86%; background: #2b1825; color: #f3eef1; border-bottom-left-radius: 6px; }
+.d-msg small { display: block; margin-top: 6px; font: 500 13px/1.3 var(--font-mono); color: var(--p-accent); }
+.d-tool { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #a89ca4; }
+.d-tool::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; }
+.acts { display: flex; gap: 8px; }
+.acts span { height: 30px; padding: 0 12px; border-radius: var(--r-btn); display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; background: #f3eef1; color: #120a10; }
+.acts span + span { background: rgb(255 255 255 / .08); color: #f3eef1; }
+@media (max-width: 639px) {
+  .d-win__body { grid-template-columns: 1fr; }
+  .inbox, .d-tool, .d-win__bar .sp ~ span { display: none; }
+  .d-chat { font-size: 13px; padding: 12px 14px; }
+}
+
+/* ---- the live app frame (sections-library app-frame; the open pane is live, so it scrolls its thread) */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); color: var(--u-ink, var(--ink)); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); overflow: hidden; }
+.app > .app__pane { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+.app__bar { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border-bottom: 1px solid var(--u-line); font-size: 13px; color: var(--muted); }
+.app__bar b { color: var(--ink); font-weight: 500; }
+.app__list { margin: 0; padding: 8px; list-style: none; display: grid; gap: 2px; overflow: auto; }
+.app__q { display: grid; gap: 2px; width: 100%; min-height: 44px; padding: 10px 12px; border: 0; border-radius: var(--r-btn); background: transparent; color: var(--ink); font: 500 15px/1.35 var(--font-text); text-align: left; cursor: pointer; }
+.app__q span { color: var(--muted); font-weight: 400; font-size: 13px; }
+.app__q:hover, .app__q:focus-visible { background: rgb(255 255 255 / .06); }
+.app__q:disabled { cursor: default; opacity: .6; }
+.app__q--asked span::after { content: " · asked"; }
+.app__note { margin: auto 16px 16px; font-size: 13px; color: var(--muted); }
+
+/* ---- step cards: the citation and referral panels (drawn in the chat fragment's look) */
+.kb-card { display: grid; gap: 6px; padding: 18px; font: 400 14px/1.45 var(--font-text); }
+.kb-card p { margin: 0; }
+.kb-card__label { font-size: 13px; color: var(--u-muted, var(--muted)); }
+.kb-card__id { font: 500 14px/1.3 var(--font-mono); color: var(--p-accent); letter-spacing: .01em; }
+.kb-card__title { font-weight: 500; }
+.kb-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; color: var(--u-muted, var(--muted)); }
+.kb-card__pips { display: inline-flex; gap: 3px; }
+.kb-card__pips i { width: 8px; height: 8px; border-radius: 2px; border: 1px solid var(--p-accent); }
+.kb-card__pips i.on { background: var(--p-accent); }
+.kb-card__body { padding-top: 6px; border-top: 1px solid var(--u-line); }
+.kb-card__tab { justify-self: start; padding: 2px 10px; border-radius: 99px; background: var(--p-accent); color: var(--p-accent-ink); font: 500 13px/1.5 var(--font-mono); }
+.kb-card__tab--reply { margin-top: 8px; }
+.kb-card__q { font-weight: 500; }
+.steps .panel { --p-h: 400px; }
+@media (max-width: 639px) { .steps .panel { --p-h: 220px; } }
+
+/* ---- footer: the close was removed (the nav and hero already offer "Ask a question"), so the footer
+   holds only its links and takes their height instead of a whole screen */
+footer.closing { height: auto; min-height: 0; padding-bottom: var(--s-8); }
+
+/* ---- build section: the real tool marks beside the text, the lanes diagram on its panel */
+.tools { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); margin: var(--s-4) 0 0; padding: 0; list-style: none; }
+.tools li { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: 500; }
+.tools img { width: 24px; height: 24px; }
+.panel--diagram { --p-h: 560px; }
+/* under 480px the diagram turns vertical and its captions leave the tiles for the ground beside them,
+   so on a phone the panel takes the page's solid surface instead of the light painted ground */
+@media (max-width: 639px) {
+  .panel--diagram { --p-h: 420px; }
+  html[data-ground] #built .panel.panel--diagram { background: var(--p-bg); border: 1px solid rgb(255 255 255 / .1); }
+  .panel--diagram::before, .panel--diagram::after { display: none; }
+  .panel--diagram .dg { --dg-ink: var(--p-ink); --dg-muted: var(--p-muted); }
+}

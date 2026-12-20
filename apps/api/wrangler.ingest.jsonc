@@ -1,0 +1,8 @@
+{
+  // Used only by scripts/ (via wrangler's getPlatformProxy) to call Workers AI from Node.
+  // Kept separate from wrangler.jsonc on purpose: an `ai` binding always talks to the network,
+  // and the Worker's tests must stay offline. Phase 4 adds the AI binding to the real Worker.
+  "name": "chat-portfolio-ingest",
+  "compatibility_date": "2026-11-18",
+  "ai": { "binding": "AI" },
+}

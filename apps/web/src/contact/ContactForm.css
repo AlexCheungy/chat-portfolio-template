@@ -1,0 +1,88 @@
+/* Sits on the dark footer (ground-inverse): every color is currentColor, so contrast follows the footer's text. */
+.contact-form {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 36rem;
+  margin-top: var(--s-6, 2rem);
+  padding-top: var(--space-5);
+  border-top: var(--rule-hair) solid currentColor;
+}
+
+.contact-form h3 {
+  margin: 0;
+}
+
+.contact-form__row {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.contact-form label {
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.contact-form__optional {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.contact-form input,
+.contact-form textarea {
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: var(--rule-struct) solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible,
+.contact-form button:focus-visible {
+  outline: var(--rule-struct) solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Off-screen rather than display:none, which some bots skip. aria-hidden + tabIndex keep people out. */
+.contact-form__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.contact-form button {
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-5);
+  border: var(--rule-struct) solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: 600 var(--text-sm) var(--font-prose);
+  cursor: pointer;
+}
+
+.contact-form button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.contact-form__status {
+  margin: 0;
+  font-size: var(--text-sm);
+}

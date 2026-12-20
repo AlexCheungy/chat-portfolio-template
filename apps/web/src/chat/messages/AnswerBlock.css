@@ -1,0 +1,47 @@
+.answer-block {
+  border-top: var(--rule-answer) solid var(--ink);
+  padding-top: var(--space-3);
+}
+
+.answer-block__body {
+  max-width: 70ch;
+  overflow-wrap: anywhere;
+}
+
+.answer-block__body > * + * {
+  margin-top: var(--space-3);
+}
+
+.answer-block__body ul,
+.answer-block__body ol {
+  margin-bottom: 0;
+  padding-left: var(--space-5);
+}
+
+.answer-block__body li + li {
+  margin-top: var(--space-1);
+}
+
+.answer-block__wait {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+.answer-block__sources {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.answer-block__corrected {
+  margin: 0.5rem 0 0;
+  font-size: 0.85em;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.answer-block__by {
+  margin: var(--space-3) 0 0;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}

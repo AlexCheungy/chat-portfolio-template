@@ -1,0 +1,10 @@
+# Not for search engines or AI crawlers. Link-preview bots may fetch pages so shared links get a card.
+User-agent: LinkedInBot
+User-agent: Twitterbot
+User-agent: Slackbot
+User-agent: facebookexternalhit
+User-agent: Discordbot
+Allow: /
+
+User-agent: *
+Disallow: /

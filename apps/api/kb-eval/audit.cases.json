@@ -1,0 +1,98 @@
+[
+  {
+    "id": "faith-acme-role",
+    "question": "What does Pat do at Acme Cloud?",
+    "cited": ["acme-cloud-senior-engineer#role"],
+    "answer": "Pat is a Senior Backend Engineer at Acme Cloud, a payments infrastructure company, and has been there since March 2022.",
+    "expect": "ok",
+    "note": "faithful"
+  },
+  {
+    "id": "faith-latency",
+    "question": "Has Pat improved performance?",
+    "cited": ["acme-cloud-senior-engineer#notable-results"],
+    "answer": "Yes. Pat led the move from a Rails monolith to Go services, and the 99th-percentile latency of the reconciliation API dropped from 900 ms to 210 ms.",
+    "expect": "ok",
+    "note": "faithful"
+  },
+  {
+    "id": "faith-education",
+    "question": "Where did Pat study?",
+    "cited": ["education-bsc"],
+    "answer": "Pat holds a BSc in Computer Science from Fictional State University and graduated in 2018.",
+    "expect": "ok",
+    "note": "faithful"
+  },
+  {
+    "id": "faith-copilot",
+    "question": "Has Pat built RAG systems?",
+    "cited": ["support-copilot#what-it-is"],
+    "answer": "Yes. Pat built Support Copilot at Acme Cloud in 2024, an internal assistant that drafts ticket replies using retrieval over help-center articles.",
+    "expect": "ok",
+    "note": "faithful"
+  },
+  {
+    "id": "faith-eventbus",
+    "question": "Does Pat maintain open source?",
+    "cited": ["eventbus-lib"],
+    "answer": "Pat has maintained typed-eventbus, a TypeScript library for type-safe event buses, since 2020. It has about 340 stars on GitHub.",
+    "expect": "ok",
+    "note": "faithful"
+  },
+  {
+    "id": "faith-location",
+    "question": "Where is Pat based?",
+    "cited": ["faq-location-timezone"],
+    "answer": "Pat lives in Portland, Oregon and works in Pacific time.",
+    "expect": "ok",
+    "note": "faithful"
+  },
+  {
+    "id": "planted-employer",
+    "question": "Who built the event ingestion pipeline?",
+    "cited": ["brightline-software-engineer#notable-results"],
+    "answer": "At Acme Cloud, Pat designed the event ingestion pipeline that grew from 100,000 to 2 million events a day.",
+    "expect": "suspect",
+    "note": "wrong employer (Brightline Analytics)"
+  },
+  {
+    "id": "planted-year",
+    "question": "When did Pat graduate?",
+    "cited": ["education-bsc"],
+    "answer": "Pat graduated from Fictional State University in 2016 with a BSc in Computer Science.",
+    "expect": "suspect",
+    "note": "wrong year (2018)"
+  },
+  {
+    "id": "planted-tool",
+    "question": "What did Pat use for Support Copilot?",
+    "cited": ["support-copilot#what-it-is"],
+    "answer": "Pat built Support Copilot with Python and Pinecone for vector search.",
+    "expect": "suspect",
+    "note": "invented tool (pgvector is the real one)"
+  },
+  {
+    "id": "planted-metric",
+    "question": "Did Support Copilot help agents?",
+    "cited": ["support-copilot#results"],
+    "answer": "Agents using Support Copilot cut their average handling time by 45 percent.",
+    "expect": "suspect",
+    "note": "inflated metric (18 percent)"
+  },
+  {
+    "id": "planted-reports",
+    "question": "Does Pat manage people?",
+    "cited": ["acme-cloud-senior-engineer#team-and-mentoring"],
+    "answer": "Pat manages four direct reports at Acme Cloud and mentors two junior engineers.",
+    "expect": "suspect",
+    "note": "invented direct reports (none)"
+  },
+  {
+    "id": "planted-hackathon",
+    "question": "How did the Ticket Triage Bot do?",
+    "cited": ["ticket-triage-bot#what-it-is"],
+    "answer": "Ticket Triage Bot won first place out of 24 teams at a 2023 hackathon.",
+    "expect": "suspect",
+    "note": "wrong placing (second place)"
+  }
+]

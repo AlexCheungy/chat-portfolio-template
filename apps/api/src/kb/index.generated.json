@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "model": "@cf/qwen/qwen3-embedding-0.6b",
+  "pooling": "none",
+  "queryPrefix": "",
+  "dims": 1024,
+  "contentHash": "fa4d1eb9ec27959627f2be56e23589bfcb20e37b8af1536d54c03d4c00f5a9a1",
+  "chunks": []
+}
