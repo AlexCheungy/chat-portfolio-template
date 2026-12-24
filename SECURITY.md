@@ -1,21 +1,22 @@
 # Security Policy
 
-## Supported Versions
+## Supported versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+This is a template without versioned releases. Security fixes go to the latest `main` only.
+If you built a site from an older copy, compare it with `main` and apply the fixes yourself.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Reporting a vulnerability
 
-## Reporting a Vulnerability
+Please don't open a public issue. Report it privately through GitHub:
+[Report a vulnerability](https://github.com/AlexCheungy/chat-portfolio-template/security/advisories/new).
 
-Use this section to tell people how to report a vulnerability.
+Include what is affected, the steps to reproduce it and the impact you expect. Leave out real
+secrets and other people's personal data.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+This project is maintained by one person in their spare time, so replies are best effort.
+
+## Before you deploy your own copy
+
+- Replace the Turnstile test site key and test secret. They always pass and block no bots.
+- Set production secrets with `npx wrangler secret put`. Never commit `.dev.vars`.
+- Never set `ADMIN_DEV_EMAIL` in production.
