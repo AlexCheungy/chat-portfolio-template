@@ -58,7 +58,7 @@
   <h2>Who processes it</h2>
   <ul>
     <li><strong>Cloudflare</strong>: hosting, the database, the Turnstile bot check and the Workers AI model that matches your question to the knowledge base, and a Workers AI model that writes the answer when the other providers are unavailable.</li>
-    <li><strong>Groq</strong>: receives your question and the matching knowledge-base text to write the answer. If Groq is busy, the same text may go to OpenRouter's free models (only when the owner has turned that on, and only to providers that don't train on inputs), then to Cloudflare. Each answer says which model wrote it.</li>
+    <li><strong>Groq</strong>: receives your question and the matching knowledge-base text to write the answer. If Groq is busy, or the owner has chosen another provider, the same text may go to Anthropic, OpenAI or OpenRouter's free models (only when the owner has turned that provider on, and only to services that don't train on this text by default), or to Cloudflare. Each answer says which model wrote it.</li>
     <li><strong>Resend</strong>: sends the reply and contact emails.</li>
   </ul>
   <p>Nothing is sold, there are no ads, and you are not tracked across other sites.</p>

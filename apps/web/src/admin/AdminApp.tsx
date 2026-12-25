@@ -5,14 +5,21 @@ import { Analytics } from "./Analytics";
 import { adminApi, SignedOut } from "./api";
 import { Inbox, type View } from "./Inbox";
 import { Learning } from "./Learning";
+import { Providers } from "./Providers";
 import { ThreadView } from "./ThreadView";
 
 const INBOX_REFRESH_MS = 30_000;
 const hashId = () => window.location.hash.slice(1) || null;
-type Page = "inbox" | "analytics" | "learning";
+type Page = "inbox" | "analytics" | "learning" | "providers";
+const TITLE: Record<Page, string> = {
+  inbox: "Inbox",
+  analytics: "Analytics",
+  learning: "Learning",
+  providers: "Providers",
+};
 const initialPage = (): Page => {
   const page = new URLSearchParams(window.location.search).get("page");
-  return page === "analytics" || page === "learning" ? page : "inbox";
+  return page === "analytics" || page === "learning" || page === "providers" ? page : "inbox";
 };
 
 // The owner's inbox: conversations on the left, the selected thread on the right.
@@ -137,7 +144,7 @@ export function AdminApp() {
   return (
     <main className="adm">
       <header className="adm__bar">
-        <h1>{page === "analytics" ? "Analytics" : page === "learning" ? "Learning" : "Inbox"}</h1>
+        <h1>{TITLE[page]}</h1>
         <nav className="adm-toggle" aria-label="Admin pages">
           <button type="button" aria-pressed={page === "inbox"} onClick={() => showPage("inbox")}>
             Inbox
@@ -147,6 +154,9 @@ export function AdminApp() {
           </button>
           <button type="button" aria-pressed={page === "learning"} onClick={() => showPage("learning")}>
             Learning
+          </button>
+          <button type="button" aria-pressed={page === "providers"} onClick={() => showPage("providers")}>
+            Providers
           </button>
         </nav>
         <span>Signed in as {email}</span>
@@ -160,6 +170,11 @@ export function AdminApp() {
         <>
           {error && <p className="adm-an adm-an__note">{error}</p>}
           <Learning onError={fail} />
+        </>
+      ) : page === "providers" ? (
+        <>
+          {error && <p className="adm-an adm-an__note">{error}</p>}
+          <Providers onError={fail} />
         </>
       ) : (
       <div className="adm__panes">

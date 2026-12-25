@@ -16,6 +16,11 @@ GROQ_API_KEY=
 # Optional: an OpenRouter key (openrouter.ai, no card) enables the OpenRouter link once its evals pass.
 OPENROUTER_API_KEY=
 
+# Optional, paid: Anthropic (platform.claude.com) and OpenAI (platform.openai.com) keys. Set a monthly
+# spend limit in each console, run the evals, then turn the provider on in /admin -> Providers.
+ANTHROPIC_API_KEY=
+OPENAI_API_KEY=
+
 # Optional: admin inbox (Cloudflare Access). Production: `npx wrangler secret put` each, so the email never
 # lands in the repo. Leave them empty locally and nobody is admin unless ADMIN_DEV_EMAIL is set.
 # Team domain and AUD tag come from the Access application (Zero Trust → Access → Applications).

@@ -4,9 +4,11 @@ import type {
   AdminInboxResponse,
   AdminLearningResponse,
   AdminMe,
+  AdminProvidersResponse,
   AdminThreadResponse,
   Chip,
   CorrectRequest,
+  ProviderChoice,
   SaveAnswerRequest,
 } from "../contract";
 
@@ -46,6 +48,13 @@ export const adminApi = {
   saveAnswer: (id: string, body: SaveAnswerRequest) => post(id, "save-answer", body),
   correct: (id: string, body: CorrectRequest) => post(id, "correct", body),
   analytics: (days: number) => call<AdminAnalyticsResponse>(`/analytics?days=${days}`),
+  providers: () => call<AdminProvidersResponse>("/providers"),
+  saveProviders: (providers: ProviderChoice[]) =>
+    call<AdminProvidersResponse>("/providers", {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ providers }),
+    }),
   learning: () => call<AdminLearningResponse>("/learning"),
   retire: (answerId: string) =>
     call<AdminLearningResponse>(`/answers/${answerId}/retire`, {

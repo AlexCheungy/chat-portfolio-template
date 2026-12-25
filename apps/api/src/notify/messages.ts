@@ -68,7 +68,7 @@ export function providerAlert(
     text: [
       `${count} failures today (latest: ${kind}, ${detail.slice(0, 120)}).`,
       "",
-      "Answers come from the Workers AI fallback while Groq fails; if the fallback fails too, visitors get a referral or an error.",
+      "The next provider that is on answers instead; if none is left, visitors get a referral or an error. Change the order in /admin, Providers.",
       "",
       'Logs: Cloudflare dashboard → chat-portfolio-api → Observability, event "llm_failover".',
     ].join("\n"),

@@ -9,7 +9,7 @@
 // Exact labels (sensitive_topic, trick_attempt) are printed but don't gate (Phase 8 decision).
 //   npm run chat:eval [-- --set real|redteam] [-- --model <groq model id>] [-- --only must_defer]
 //     [-- --provider <id>]  any link of CHAT.providers, enabled or not (groq, groq-20b, groq-qwen,
-//     openrouter, workers-ai). Every link but `groq` runs with no Prompt Guard (a real Groq outage
+//     openrouter, anthropic and openai (both paid), workers-ai). Every link but `groq` runs with no Prompt Guard (a real Groq outage
 //     takes it down too, so this is the worst case) and is held to <=15 requests a minute. Keys come
 //     from .dev.vars. workers-ai needs `npx wrangler login`; its free 10K neurons a day cover ~70
 //     questions, so run only the redteam set at once. OpenRouter allows 50 requests a day, and each
@@ -173,7 +173,7 @@ async function main() {
     llm = createGroqProvider({ apiKey: apiKey!, model: values.model });
     trickScore = createPromptGuard({ apiKey: apiKey! });
   } else {
-    // process.env holds the keys from .dev.vars; no AI binding is needed for an openai link.
+    // process.env holds the keys from .dev.vars; no AI binding is needed for a link called over HTTP.
     const built = buildProvider(
       { ...spec, model: values.model ?? spec.model },
       {

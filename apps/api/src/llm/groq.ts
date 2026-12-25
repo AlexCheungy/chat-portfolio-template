@@ -1,5 +1,5 @@
-// LLM provider adapter for any OpenAI-compatible /chat/completions API (Groq, OpenRouter).
-// Workers AI is in ./workers-ai.ts; trying them in order is ./fallback.ts.
+// LLM provider adapter for any OpenAI-compatible /chat/completions API (Groq, OpenRouter, OpenAI).
+// Claude is in ./anthropic.ts, Workers AI in ./workers-ai.ts; trying them in order is ./fallback.ts.
 import { CHAT } from "../chat/config";
 import { readSseData } from "../lib/sse";
 
@@ -37,6 +37,19 @@ const errorCode = (error: GroqError | undefined) =>
   String(error?.code ?? error?.type ?? "unknown").slice(0, 40);
 const bodyErrorCode = async (res: Response) =>
   errorCode(((await res.json().catch(() => null)) as { error?: GroqError } | null)?.error);
+
+/** The response's stream, or the LlmError for its status. Shared with ./anthropic.ts. */
+export async function streamBody(id: string, res: Response): Promise<ReadableStream<Uint8Array>> {
+  if (res.status === 429) {
+    const header = res.headers.get("retry-after");
+    const seconds = header === null ? NaN : Number(header);
+    throw new LlmError("rate_limited", `${id} 429`, Number.isFinite(seconds) ? seconds : null);
+  }
+  if (!res.ok || !res.body) {
+    throw new LlmError("unavailable", `${id} ${res.status}: ${await bodyErrorCode(res)}`);
+  }
+  return res.body;
+}
 
 /** Model-specific request options; reasoning settings exist only on the gpt-oss models. */
 const modelOptions = (model: string): Record<string, unknown> =>
@@ -88,15 +101,7 @@ export function createOpenAiProvider(options: {
           `${id} fetch failed: ${err instanceof Error ? err.message : String(err)}`,
         );
       }
-      if (res.status === 429) {
-        const header = res.headers.get("retry-after");
-        const seconds = header === null ? NaN : Number(header);
-        throw new LlmError("rate_limited", `${id} 429`, Number.isFinite(seconds) ? seconds : null);
-      }
-      if (!res.ok || !res.body) {
-        throw new LlmError("unavailable", `${id} ${res.status}: ${await bodyErrorCode(res)}`);
-      }
-      for await (const data of readSseData(res.body)) {
+      for await (const data of readSseData(await streamBody(id, res))) {
         if (data === "[DONE]") return;
         let chunk: GroqChunk;
         try {

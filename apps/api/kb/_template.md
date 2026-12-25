@@ -14,3 +14,7 @@ One short paragraph, or several `##` sections, each about one thing.
 ## A section heading
 
 Concrete, checkable facts. Numbers, dates and names beat adjectives.
+
+## A piece of work (one section per story)
+
+What was happening before and for whom. What you were asked to do. What you did yourself, and the key decision. What changed, by how much, and over what time. Leave out any part you can't state as fact.

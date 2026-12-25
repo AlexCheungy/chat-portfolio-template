@@ -5,7 +5,9 @@ declare global {
   interface AppSecrets {
     VISITOR_COOKIE_SECRET: string;
     GROQ_API_KEY: string;
-    OPENROUTER_API_KEY?: string; // optional chain link; see CHAT.providers
+    OPENROUTER_API_KEY?: string; // optional chain links; see CHAT.providers
+    ANTHROPIC_API_KEY?: string;
+    OPENAI_API_KEY?: string;
     TURNSTILE_SECRET: string;
     // Cloudflare Access (admin). Empty values mean nobody is admin; see src/lib/access.ts.
     ACCESS_TEAM_DOMAIN: string;
