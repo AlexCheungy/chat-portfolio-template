@@ -130,6 +130,17 @@ export type ProviderStatus = {
   dailyTokens: number | null;
   paused: boolean; // spent today or cooling down after a 429
 };
+// GET /api/admin/providers → 200 AdminProvidersResponse, every provider in the order they are tried
+export type ProviderSetting = ProviderStatus & {
+  enabled: boolean;
+  paid: boolean;
+  missingKey: string | null; // the secret to set before this provider can run
+};
+export type AdminProvidersResponse = { providers: ProviderSetting[] };
+// PUT /api/admin/providers ProvidersRequest → 200 AdminProvidersResponse. Lists every provider once;
+// 400 when none of those switched on has its key.
+export type ProviderChoice = { id: string; enabled: boolean };
+export type ProvidersRequest = { providers: ProviderChoice[] };
 export type AdminInboxResponse = {
   conversations: AdminConversation[];
   providers: ProviderStatus[];

@@ -5,6 +5,7 @@ import {
   getConversation,
   handBack,
   listConversations,
+  loadProviderSettings,
   loadProviderStatus,
   loadAdminMessages,
   loadFlags,
@@ -19,6 +20,7 @@ import type {
   AdminAnalyticsResponse,
   AdminInboxResponse,
   AdminMe,
+  AdminProvidersResponse,
   AdminThreadResponse,
 } from "../contract";
 import { accessConfig, identify, type AdminIdentity } from "../lib/access";
@@ -26,6 +28,8 @@ import { signReopenToken } from "../lib/cookie";
 import { apiError, isUuid, json, readJsonObject, sameOriginJson } from "../lib/http";
 import { ADMIN_ROOM, acceptLive, conversationRoom, nudge } from "../live/room";
 import { log } from "../lib/log";
+import { configuredProviders } from "../llm/providers";
+import { applyChoices, parseChoices, saveProviderChoices } from "../llm/settings";
 import { embedDocument, bankText, saveAnswer, type Embed } from "../learning/bank";
 import { handleLearningAdmin, parseCorrect, parseSaveAnswer } from "./learning";
 import { NOTIFY } from "../notify/config";
@@ -89,6 +93,28 @@ export async function handleAdmin(
       return apiError(400, "bad_request");
     }
     return json((await analyticsReport(db, days)) satisfies AdminAnalyticsResponse);
+  }
+
+  if (path === "/providers") {
+    if (request.method === "PUT") {
+      if (!sameOriginJson(request)) return apiError(403, "forbidden");
+      const body = await readJsonObject(request, CHAT.maxAdminBodyBytes);
+      if (body instanceof Response) return body;
+      const choices = parseChoices(body.providers);
+      // At least one link must be able to run, or every visitor would get an error.
+      if (!choices || !configuredProviders(env, applyChoices(choices)).length) {
+        return apiError(400, "bad_request");
+      }
+      await saveProviderChoices(db, choices);
+      log("info", "providers_saved", {
+        order: choices
+          .filter((c) => c.enabled)
+          .map((c) => c.id)
+          .join(","),
+      });
+    } else if (request.method !== "GET") return methodNotAllowed("GET, PUT");
+    const providers = await loadProviderSettings(db, env);
+    return json({ providers } satisfies AdminProvidersResponse);
   }
 
   if (path === "/learning" || path === "/chips" || path.startsWith("/answers/")) {

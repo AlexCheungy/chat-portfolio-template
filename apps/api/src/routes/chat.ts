@@ -28,6 +28,7 @@ import { withChain } from "../llm/fallback";
 import { createPromptGuard, type LlmError, type LlmProvider } from "../llm/groq";
 import { reportLlmFailure } from "../llm/health";
 import { buildChainLinks } from "../llm/providers";
+import { loadProviderSpecs } from "../llm/settings";
 import { answeredByLabel, coolDown, loadUsageToday } from "../llm/usage";
 import { createMailer, type Mailer } from "../notify/mailer";
 import { ownerAlert } from "../notify/messages";
@@ -68,8 +69,12 @@ function chatDeps(env: Env, ctx: ExecutionContext): ChatDeps {
     chain: async () => {
       const now = new Date();
       const day = now.toISOString().slice(0, 10);
-      const usage = await loadUsageToday(env.DB, day); // one D1 read per turn
-      return withChain(buildChainLinks(env, usage, now.toISOString()), {
+      // Read every turn, so a change on the Providers page applies to the next question.
+      const [usage, specs] = await Promise.all([
+        loadUsageToday(env.DB, day),
+        loadProviderSpecs(env.DB),
+      ]);
+      return withChain(buildChainLinks(env, usage, now.toISOString(), specs), {
         onFailure,
         onRateLimited: (id, sec) => {
           const until = new Date(Date.now() + (sec ?? CHAT.chain.cooldownSec) * 1000);

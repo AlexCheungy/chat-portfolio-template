@@ -7,11 +7,14 @@ import type {
   FlagResolution,
   FlagStatus,
   MessageOutcome,
+  ProviderSetting,
   ProviderStatus,
   Sender,
 } from "../contract";
-import { configuredProviders } from "../llm/providers";
-import { answeredByLabel, isSpent, loadUsageToday } from "../llm/usage";
+import type { ProviderSpec } from "../chat/config";
+import { buildProvider, configuredProviders } from "../llm/providers";
+import { loadProviderSpecs } from "../llm/settings";
+import { answeredByLabel, isSpent, loadUsageToday, type UsageRow } from "../llm/usage";
 
 type ConversationRow = {
   id: string;
@@ -155,20 +158,44 @@ export async function loadProviderStatus(
   env: Parameters<typeof configuredProviders>[0],
 ): Promise<ProviderStatus[]> {
   const nowIso = new Date().toISOString();
-  const usage = await loadUsageToday(db, nowIso.slice(0, 10));
-  return configuredProviders(env).map((spec) => {
-    const row = usage.get(spec.id);
-    return {
-      id: spec.id,
-      label: `${spec.modelLabel} via ${spec.providerLabel}`,
-      requests: row?.requests ?? 0,
-      tokens: row?.tokens ?? 0,
-      dailyRequests: spec.dailyRequests,
-      dailyTokens: spec.dailyTokens,
-      paused: isSpent(spec, row, nowIso),
-    };
-  });
+  const [usage, specs] = await Promise.all([
+    loadUsageToday(db, nowIso.slice(0, 10)),
+    loadProviderSpecs(db),
+  ]);
+  return configuredProviders(env, specs).map((s) => providerStatus(s, usage.get(s.id), nowIso));
 }
+
+/** Every provider, off or without a key included, for the Providers page. */
+export async function loadProviderSettings(
+  db: D1Database,
+  env: Parameters<typeof configuredProviders>[0],
+): Promise<ProviderSetting[]> {
+  const nowIso = new Date().toISOString();
+  const [usage, specs] = await Promise.all([
+    loadUsageToday(db, nowIso.slice(0, 10)),
+    loadProviderSpecs(db),
+  ]);
+  return specs.map((spec) => ({
+    ...providerStatus(spec, usage.get(spec.id), nowIso),
+    enabled: spec.enabled,
+    paid: spec.paid ?? false,
+    missingKey: buildProvider(spec, env) ? null : spec.keyName,
+  }));
+}
+
+const providerStatus = (
+  spec: ProviderSpec,
+  row: UsageRow | undefined,
+  nowIso: string,
+): ProviderStatus => ({
+  id: spec.id,
+  label: `${spec.modelLabel} via ${spec.providerLabel}`,
+  requests: row?.requests ?? 0,
+  tokens: row?.tokens ?? 0,
+  dailyRequests: spec.dailyRequests,
+  dailyTokens: spec.dailyTokens,
+  paused: isSpent(spec, row, nowIso),
+});
 
 type FlagRow = {
   id: string;

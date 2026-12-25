@@ -1,13 +1,14 @@
 // Chat limits and the model in one place. Provisional numbers; see the Phase 4 plan, Key Decisions.
 export type ProviderSpec = {
   id: string;
-  kind: "openai" | "workers-ai";
+  kind: "openai" | "anthropic" | "workers-ai";
   providerLabel: string;
   modelLabel: string;
   url: string | null;
   model: string;
   keyName: string | null; // the secret's name in env
-  enabled: boolean;
+  enabled: boolean; // the default, until the owner saves an order in the admin Providers page
+  paid?: true; // billed per token: the daily limits below are your spending cap
   dailyRequests: number | null;
   dailyTokens: number | null;
   extraBody?: Record<string, unknown>;
@@ -43,9 +44,10 @@ export const CHAT = {
     maxOutputTokens: 1000, // includes the model's hidden reasoning; ~200-word answers need the room
   },
   // Phase 12: tried in order. A link runs only when enabled AND its secret is set (Workers AI needs none).
-  // `enabled` is the safety gate: it stays false until `npm run chat:eval -- --provider <id>` passes
-  // redteam and must_defer. Daily limits sit ~10% under each provider's free cap; free tiers move,
-  // so re-check the consoles. The last link must stay Workers AI (test/providers.test.ts).
+  // Order and `enabled` are defaults: the admin Providers page overrides both (src/llm/settings.ts).
+  // `enabled` stays false until `npm run chat:eval -- --provider <id>` passes redteam and must_defer.
+  // Daily limits sit ~10% under each provider's free cap; free tiers move, so re-check the consoles.
+  // The last default link must stay Workers AI (test/providers.test.ts).
   providers: [
     {
       id: "groq",
@@ -102,6 +104,37 @@ export const CHAT = {
         provider: { data_collection: "deny" },
         reasoning: { effort: "low", exclude: true },
       },
+    },
+    // Paid links. At 1M tokens a day neither can cost more than $0.50 a day (all output, $0.50/M).
+    // The counts are advisory, so also set a monthly spend limit in the provider's console.
+    {
+      id: "anthropic",
+      kind: "anthropic",
+      providerLabel: "Anthropic",
+      modelLabel: "Claude Haiku 5.5",
+      url: "https://api.anthropic.com/v1/messages",
+      model: "claude-haiku-5-5", // $0.10 in / $0.50 out per 1M tokens (2026-12-24)
+      keyName: "ANTHROPIC_API_KEY",
+      enabled: false,
+      paid: true,
+      dailyRequests: 300,
+      dailyTokens: 1_000_000,
+      extraBody: { output_config: { effort: "low" } },
+    },
+    {
+      id: "openai",
+      kind: "openai",
+      providerLabel: "OpenAI",
+      modelLabel: "GPT-6 Luna",
+      url: "https://api.openai.com/v1/chat/completions",
+      model: "gpt-6-luna", // $0.10 in / $0.50 out per 1M tokens (2026-12-24)
+      keyName: "OPENAI_API_KEY",
+      enabled: false,
+      paid: true,
+      dailyRequests: 300,
+      dailyTokens: 1_000_000,
+      // GPT-6 rejects `temperature` at any other effort. store: false keeps visitors' text out of OpenAI's logs page.
+      extraBody: { reasoning_effort: "none", store: false },
     },
     {
       id: "workers-ai",

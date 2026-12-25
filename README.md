@@ -38,7 +38,7 @@ What's included:
   their sources.
 - **Backups** (optional): a daily gzipped SQL dump of D1 to R2.
 - **Multi-provider LLM fallback chain**: Groq first, then the other providers you enable, with
-  Workers AI last. Daily usage per provider is tracked in D1, so a provider that's out of quota is
+  Workers AI last by default. Reorder them or switch any off on the admin Providers page. Daily usage per provider is tracked in D1, so a provider that's out of quota is
   skipped instead of failing. Each answer shows which provider and model wrote it.
 
 Everything optional stays off until you configure it, and the site runs without it.
@@ -71,6 +71,7 @@ flowchart LR
 
   groq["Groq (optional)<br/>GPT-OSS · Prompt Guard · auditor"]
   openrouter["OpenRouter (optional)<br/>free models"]
+  paid["Anthropic · OpenAI<br/>paid, off by default"]
   resend["Resend (optional)<br/>reply and alert emails"]
 
   visitor -->|HTTPS| assets
@@ -81,6 +82,7 @@ flowchart LR
   retrieve -->|embed question| wai
   chain -->|1st| groq
   chain -->|next| openrouter
+  chain -->|if on| paid
   chain -->|last resort| wai
   routes --> d1
   routes -->|"notify changed"| live
@@ -245,13 +247,19 @@ and the auditor doesn't run.
 
 ### 3. Other providers (optional)
 
-`CHAT.providers` in `apps/api/src/chat/config.ts` is the ordered chain. A link runs only when it is
-`enabled: true` **and** its secret is set. Two more Groq models and
+`CHAT.providers` in `apps/api/src/chat/config.ts` is the default chain. A link runs only when it is
+on **and** its secret is set. Two more Groq models and
 [OpenRouter](https://openrouter.ai) (free models, with training on your data blocked) ship
-disabled. To turn one on, set its key (`npx wrangler secret put OPENROUTER_API_KEY`), run
+off, and so do two paid ones: Anthropic (Claude Haiku 5.5, `ANTHROPIC_API_KEY`) and OpenAI
+(GPT-6 Luna, `OPENAI_API_KEY`). To turn one on, set its key
+(`npx wrangler secret put OPENROUTER_API_KEY`), run
 `npm run chat:eval -w apps/api -- --provider openrouter` to check that it refuses red-team prompts
-and defers when it should, then set `enabled: true`. The daily limits sit about 10% under each
-provider's free cap. Free tiers change, so check the consoles.
+and defers when it should, then switch it on in `/admin` → **Providers**, where you also set the order.
+Without the admin page, set `enabled: true` in the config instead. Once you save on that page, it
+overrides the config's order and `enabled`. The daily limits sit about 10% under each
+provider's free cap. Free tiers change, so check the consoles. For the paid providers those limits
+cap your spending (at most about $0.50 a day each at the default models' prices), but they are
+approximate, so also set a monthly spend limit in the provider's console.
 
 ### 4. Admin inbox: Cloudflare Access (optional)
 

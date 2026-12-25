@@ -1,5 +1,7 @@
-// Builds the chain's links from CHAT.providers, in config order. Shared with scripts/chat-eval.ts.
+// Builds the chain's links from provider specs, in the order given (./settings.ts applies the owner's
+// order). Shared with scripts/chat-eval.ts.
 import { CHAT, type ProviderSpec } from "../chat/config";
+import { createAnthropicProvider } from "./anthropic";
 import type { ChainLink } from "./fallback";
 import { createOpenAiProvider, type LlmProvider } from "./groq";
 import { isSpent, type UsageRow } from "./usage";
@@ -16,7 +18,8 @@ export function buildProvider(spec: ProviderSpec, env: { AI: Ai }): LlmProvider 
   // Optional secrets aren't in the generated Env type, so read them by name.
   const apiKey = spec.keyName ? (env as unknown as Secrets)[spec.keyName]?.trim() : undefined;
   if (!apiKey || !spec.url) return null;
-  return createOpenAiProvider({
+  const create = spec.kind === "anthropic" ? createAnthropicProvider : createOpenAiProvider;
+  return create({
     id: spec.id,
     label,
     url: spec.url,
